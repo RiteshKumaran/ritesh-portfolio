@@ -8,7 +8,7 @@ import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import { Github, Instagram, Linkedin, Twitter } from "lucide-react";
 import type { Metadata } from "next";
-import { Caveat, Inter as FontSans, Montserrat } from "next/font/google";
+import { Caveat, Inter as FontSans } from "next/font/google";
 import "./globals.css";
 
 const fontSans = FontSans({

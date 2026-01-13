@@ -1,5 +1,5 @@
 import { Icons } from "@/components/icons";
-import { HomeIcon, NotebookIcon } from "lucide-react";
+import { HomeIcon, NotebookIcon, ExternalLinkIcon } from "lucide-react";
 
 export const DATA = {
   name: "Ritesh",
@@ -129,20 +129,19 @@ export const DATA = {
       dates: "2025",
       active: true,
       description:
-        "Engineered a web application enabling users to draw or write math/physics problems for instant AI recognition and solutions, optimized for tablets and stylus-based input, improving accessibility. Incorporated a Math Chatbot for interactive problem-solving and introduced a note-taking feature to support learning and practice within the app.",
+        "Architected and deployed the club’s new website featuring high-performance 3D visuals and fluid scroll-based zoom animations using Next.js, Three.js, and Framer Motion. The platform serves as a dynamic central hub found at developerstudents.club, organizing events and showcasing student projects with a premium, responsive design that boosted engagement.",
       technologies: [
-        "React",
+        "Three.js",
         "Next.js",
         "Typescript",
         "TailwindCSS",
-        "Three.js",
         "Framer Motion",
       ],
       links: [
         {
           type: "Website",
           href: "https://developerstudents.club",
-          icon: <Icons.github className="size-3" />,
+          icon: <ExternalLinkIcon className="size-3" />,
         },
       ],
       image: "/projects/dsc-website.png",
@@ -156,12 +155,12 @@ export const DATA = {
       description:
         "Engineered a web application enabling users to draw or write math/physics problems for instant AI recognition and solutions, optimized for tablets and stylus-based input, improving accessibility. Incorporated a Math Chatbot for interactive problem-solving and introduced a note-taking feature to support learning and practice within the app.",
       technologies: [
-        "React",
+        "Canvas API",
         "Next.js",
         "Typescript",
         "TailwindCSS",
         "AI/ML",
-        "Canvas API",
+        
       ],
       links: [
         {
@@ -181,7 +180,7 @@ export const DATA = {
       description:
         "Built a real-time chat platform with Supabase, achieving message delivery under 150ms. Integrated an AI-powered assistant capable of answering user queries directly in chat. Implemented features for group chats, file sharing, and typing indicators to enhance collaboration, and integrated video calling for face-to-face interactions.",
       technologies: [
-        "React",
+        "PostgreSQL",
         "Next.js",
         "Supabase",
         "WebRTC",
