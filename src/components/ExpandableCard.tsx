@@ -1,10 +1,10 @@
 "use client";
 
-import { MeshGradient } from "@paper-design/shaders-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Code, Coffee, Send, X, Zap } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import ReCAPTCHA from "react-google-recaptcha";
 import { BlurFade } from "./ui/blur-fade";
 
 export default function ExpandableCard() {
@@ -12,13 +12,15 @@ export default function ExpandableCard() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    company: "",
+    subject: "",
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<
     "idle" | "success" | "error"
   >("idle");
+  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
+  const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   const handleExpand = () => {
     setIsExpanded(true);
@@ -29,7 +31,7 @@ export default function ExpandableCard() {
     setSubmitStatus("idle");
   };
 
-  const BLUR_FADE_DELAY = 0.04;
+  const BLUR_FADE_DELAY = 0.02;
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
@@ -41,6 +43,12 @@ export default function ExpandableCard() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!recaptchaToken) {
+      setSubmitStatus("error");
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -49,12 +57,14 @@ export default function ExpandableCard() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, recaptchaToken }),
       });
 
       if (response.ok) {
         setSubmitStatus("success");
-        setFormData({ name: "", email: "", company: "", message: "" });
+        setFormData({ name: "", email: "", subject: "", message: "" });
+        setRecaptchaToken(null);
+        recaptchaRef.current?.reset();
       } else {
         setSubmitStatus("error");
       }
@@ -79,47 +89,57 @@ export default function ExpandableCard() {
       <div className="relative  flex w-full  flex-col items-center justify-center ">
         {/* GodRays Background */}
 
-        <div className="relative flex flex-col items-start text-left gap-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 16}>
-            <h1 className="text-xl font-bold">Contact</h1>
+        <div className="relative w-full max-w-4xl mx-auto">
+          <BlurFade inView delay={BLUR_FADE_DELAY * 3}>
+             <div className="relative flex flex-col items-center text-center gap-6 p-10 md:p-16 rounded-[2.5rem] bg-white/50 dark:bg-neutral-950 border border-black/5 dark:border-white/10 shadow-2xl backdrop-blur-sm overflow-hidden">
+                {/* Background Decor */}
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-purple-500/5 pointer-events-none" />
+
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-gray-900 dark:text-white">
+                  Ready to collaborate?
+                </h1>
+                
+                <p className="max-w-xl text-lg md:text-xl text-muted-foreground dark:text-gray-300 leading-relaxed">
+                  I&apos;m always excited to discuss innovative projects. Whether it&apos;s a groundbreaking idea or just a chat about tech, I&apos;d love to hear from you.
+                </p>
+
+                <div className="pt-4">
+                  <AnimatePresence initial={false}>
+                    {!isExpanded && (
+                      <motion.div className="inline-block cursor-custom text-black dar z-[999] relative">
+                        <motion.div
+                          style={{
+                            borderRadius: "100px", // Pill shape for button
+                          }}
+                          layout
+                          layoutId="cta-card"
+                          className="absolute inset-0 z-[9999] bg-[#004FE5] overflow-hidden transform-gpu will-change-transform shadow-xl"
+                        >
+                           {/* Add a subtle sheen effect inside the button if desired, but keep simple for smooth layout shift */}
+                        </motion.div>
+                        
+                        <motion.button
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{ delay: 0.2 }}
+                          exit={{
+                            opacity: 0,
+                            scale: 0.8,
+                            transition: { duration: 0.01 },
+                          }}
+                          layout={false}
+                          onClick={handleExpand}
+                          className="h-14 z-[9999] cursor-custom px-8 py-4 text-base font-medium text-white tracking-wide relative flex items-center gap-3 rounded-full"
+                        >
+                          <Send className="w-4 h-4" />
+                          <span>Get in touch</span>
+                        </motion.button>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+             </div>
           </BlurFade>
-
-          <p className="rose max-w-full text-pretty font-sans text-base text-muted-foreground dark:prose-invert">
-            I'm always excited to collaborate on innovative projects and discuss
-            new opportunities. Whether it's a groundbreaking idea or just a
-            friendly chat about tech, I'd love to hear from you.
-          </p>
-
-          <AnimatePresence initial={false}>
-            {!isExpanded && (
-              <motion.div className="inline-block cursor-pointer text-black dar z-[999] relative">
-                <motion.div
-                  style={{
-                    borderRadius: "10px",
-                  }}
-                  layout
-                  layoutId="cta-card"
-                  className="absolute   inset-0 z-[9999] bg-[#004FE5] items-center justify-center transform-gpu will-change-transform"
-                ></motion.div>
-                <motion.button
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.2 }}
-                  exit={{
-                    opacity: 0,
-                    scale: 0.8,
-                    transition: { duration: 0.01 },
-                  }}
-                  layout={false}
-                  onClick={handleExpand}
-                  className="h-10 z-[9999] cursor-pointer px-2 py-3 text-[14px] font-regular text-[#E3E3E3] tracking-[-0.01em] relative flex items-center gap-2"
-                >
-                  <Send className="w-3 h-3" />
-                  Get in touch
-                </motion.button>
-              </motion.div>
-            )}
-          </AnimatePresence>
         </div>
       </div>
 
@@ -131,7 +151,7 @@ export default function ExpandableCard() {
             <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-2">
               <motion.div
                 layoutId="cta-card"
-                transition={{ duration: 0.3 }}
+                transition={{ duration: 0.2 }}
                 style={{
                   borderRadius: "24px",
                 }}
@@ -149,16 +169,7 @@ export default function ExpandableCard() {
                     borderRadius: "24px",
                   }}
                 >
-                  <MeshGradient
-                    speed={1}
-                    colors={["#2452F1", "#022474", "#163DB9", "#0B1D99"]}
-                    distortion={0.8}
-                    swirl={0.1}
-                    grainMixer={0}
-                    grainOverlay={0}
-                    className="inset-0 sticky top-0"
-                    style={{ height: "100%", width: "100%" }}
-                  />
+                  <div className="absolute inset-0 bg-[#1137be]" />
                 </motion.div>
                 <motion.div
                   initial={{ opacity: 0 }}
@@ -168,7 +179,7 @@ export default function ExpandableCard() {
                 >
                   <div className="flex-1 flex flex-col justify-center space-y-3 w-full">
                     <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium text-white leading-none tracking-[-0.03em]">
-                      Let's connect
+                      Let&apos;s connect
                     </h2>
 
                     <div className="space-y-4 sm:space-y-6 pt-4">
@@ -178,9 +189,9 @@ export default function ExpandableCard() {
                         </div>
                         <div>
                           <p className="text-sm sm:text-base text-white leading-[150%]">
-                            Always excited to discuss new technologies,
-                            innovative projects, and opportunities to create
-                            impactful digital experiences.
+                            Leading Developer Student Club as Technical Lead,
+                            passionate about AI and web technologies. Let&apos;s
+                            collaborate on innovative solutions.
                           </p>
                         </div>
                       </div>
@@ -190,9 +201,9 @@ export default function ExpandableCard() {
                         </div>
                         <div>
                           <p className="text-sm sm:text-base text-white leading-[150%]">
-                            Fast response times and collaborative approach to
-                            bringing your ideas to life with cutting-edge
-                            solutions.
+                            From hackathons to real-world projects, I bring
+                            hands-on experience in building impactful
+                            applications with modern tech stacks.
                           </p>
                         </div>
                       </div>
@@ -202,32 +213,9 @@ export default function ExpandableCard() {
                         </div>
                         <div>
                           <p className="text-sm sm:text-base text-white leading-[150%]">
-                            Whether it's a complex technical challenge or a
-                            casual conversation about the latest in tech, I'm
-                            always up for a good discussion.
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="pt-6 sm:pt-8 mt-6 sm:mt-8 border-t border-white/20">
-                      <p className="text-lg sm:text-xl lg:text-2xl text-white leading-[150%] mb-4">
-                        "Ritesh brings incredible technical expertise and
-                        creative problem-solving to every project. A true
-                        professional who delivers exceptional results."
-                      </p>
-                      <div className="flex items-center gap-3 sm:gap-4">
-                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-purple-400 to-blue-500 flex items-center justify-center">
-                          <span className="text-white font-semibold text-sm sm:text-base">
-                            TC
-                          </span>
-                        </div>
-                        <div>
-                          <p className="text-base sm:text-lg lg:text-xl text-white">
-                            Tech Collaborator
-                          </p>
-                          <p className="text-sm sm:text-base text-white/70">
-                            Previous Client
+                            Whether you&apos;re looking for collaboration,
+                            or just want to chat about the latest in
+                            tech, I&apos;m always open to connect.
                           </p>
                         </div>
                       </div>
@@ -242,7 +230,8 @@ export default function ExpandableCard() {
                         className="mb-6 p-4 rounded-lg bg-green-500/20 border border-green-500/30"
                       >
                         <p className="text-white text-center">
-                          Thanks for reaching out! I'll get back to you soon. 🚀
+                          Thanks for reaching out! I&apos;ll get back to you
+                          soon. 🚀
                         </p>
                       </motion.div>
                     )}
@@ -303,21 +292,22 @@ export default function ExpandableCard() {
                         />
                       </div>
 
-                      {/* Company Field */}
+                      {/* Subject Field */}
                       <div>
                         <label
-                          htmlFor="company"
+                          htmlFor="subject"
                           className="block text-[10px] font-mono font-normal text-white mb-2 tracking-[0.5px] uppercase"
                         >
-                          COMPANY / PROJECT
+                          SUBJECT *
                         </label>
                         <input
                           type="text"
-                          id="company"
-                          name="company"
-                          value={formData.company}
+                          id="subject"
+                          name="subject"
+                          value={formData.subject}
                           onChange={handleInputChange}
-                          placeholder="Where you're building awesome things"
+                          required
+                          placeholder="What's this about?"
                           className="w-full px-4 py-2.5 rounded-lg bg-[#001F63] border-0 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all text-sm h-10"
                         />
                       </div>
@@ -342,10 +332,23 @@ export default function ExpandableCard() {
                         />
                       </div>
 
+                      {/* reCAPTCHA */}
+                      <div className="flex justify-center">
+                        <ReCAPTCHA
+                          ref={recaptchaRef}
+                          sitekey={
+                            process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""
+                          }
+                          onChange={(token) => setRecaptchaToken(token)}
+                          onExpired={() => setRecaptchaToken(null)}
+                          theme="light"
+                        />
+                      </div>
+
                       {/* Submit Button */}
                       <button
                         type="submit"
-                        disabled={isSubmitting}
+                        disabled={isSubmitting || !recaptchaToken}
                         className="w-full px-8 py-2.5 rounded-full bg-white text-[#0041C1] font-medium hover:bg-white/90 transition-colors tracking-[-0.03em] h-10 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         {isSubmitting ? (
@@ -367,7 +370,7 @@ export default function ExpandableCard() {
                 {/* Close Button */}
                 <motion.button
                   onClick={handleClose}
-                  className="absolute right-6 top-6 z-10 flex h-10 w-10 items-center justify-center text-white bg-transparent transition-colors hover:bg-white/10 rounded-full"
+                  className="absolute cursor-custom right-6 top-6 z-10 flex h-10 w-10 items-center justify-center text-white bg-transparent transition-colors hover:bg-white/10 rounded-full"
                   aria-label="Close"
                 >
                   <X className="h-5 w-5" />

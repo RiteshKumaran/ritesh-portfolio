@@ -1,8 +1,8 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { AnimatePresence, motion, Variants } from "framer-motion";
-import { useMemo } from "react";
+import { AnimatePresence, motion, useInView, Variants } from "framer-motion";
+import { useMemo, useRef } from "react";
 
 interface BlurFadeTextProps {
   text: string;
@@ -16,6 +16,7 @@ interface BlurFadeTextProps {
   delay?: number;
   yOffset?: number;
   animateByCharacter?: boolean;
+  inView?: boolean;
 }
 const BlurFadeText = ({
   text,
@@ -25,7 +26,12 @@ const BlurFadeText = ({
   delay = 0,
   yOffset = 8,
   animateByCharacter = false,
+  inView = false,
 }: BlurFadeTextProps) => {
+  const ref = useRef(null);
+  const inViewResult = useInView(ref, { once: true, margin: "-50px" });
+  const isInView = !inView || inViewResult;
+
   const defaultVariants: Variants = {
     hidden: { y: yOffset, opacity: 0, filter: "blur(8px)" },
     visible: { y: -yOffset, opacity: 1, filter: "blur(0px)" },
@@ -35,17 +41,16 @@ const BlurFadeText = ({
 
   if (animateByCharacter) {
     return (
-      <div className="flex">
+      <div className="flex" ref={ref}>
         <AnimatePresence>
           {characters.map((char, i) => (
             <motion.span
               key={i}
               initial="hidden"
-              animate="visible"
+              animate={isInView ? "visible" : "hidden"}
               exit="hidden"
               variants={combinedVariants}
               transition={{
-                yoyo: Infinity,
                 delay: delay + i * characterDelay,
                 ease: "easeOut",
               }}
@@ -61,15 +66,14 @@ const BlurFadeText = ({
   }
 
   return (
-    <div className="flex">
+    <div className="flex" ref={ref}>
       <AnimatePresence>
         <motion.span
           initial="hidden"
-          animate="visible"
+          animate={isInView ? "visible" : "hidden"}
           exit="hidden"
           variants={combinedVariants}
           transition={{
-            yoyo: Infinity,
             delay,
             ease: "easeOut",
           }}

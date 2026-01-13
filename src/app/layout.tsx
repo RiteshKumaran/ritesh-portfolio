@@ -1,13 +1,14 @@
 import { AppWrapper } from "@/components/app-wrapper";
+import GlobalBackground from "@/components/GlobalBackground";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AnimatedDock } from "@/components/ui/animated-dock";
 import { SplashScreen } from "@/components/ui/splash-screen";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
-import { Flower, Github, Twitter, Youtube } from "lucide-react";
+import { Github, Instagram, Linkedin, Twitter } from "lucide-react";
 import type { Metadata } from "next";
-import { Caveat, Inter as FontSans } from "next/font/google";
+import { Caveat, Inter as FontSans, Montserrat } from "next/font/google";
 import "./globals.css";
 
 const fontSans = FontSans({
@@ -28,6 +29,9 @@ export const metadata: Metadata = {
     template: `%s | ${DATA.name}`,
   },
   description: DATA.description,
+  icons: {
+    icon: "/favicon.ico",
+  },
   openGraph: {
     title: `${DATA.name}`,
     description: DATA.description,
@@ -64,38 +68,39 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased max-w-2xl mx-auto py-12 sm:py-24 px-6",
+          "min-h-screen bg-background font-sans antialiased  mx-auto pb-12 sm:pb-24 px-6",
           fontSans.variable,
           fontCaveat.variable
         )}
       >
-        <ThemeProvider attribute="class" defaultTheme="dark">
+        <ThemeProvider attribute="class" defaultTheme="light">
+          <GlobalBackground />
           <AppWrapper splashDuration={1100}>
             <TooltipProvider delayDuration={0}>
-              {/* Dock now has access to splash context */}
               <AnimatedDock
                 items={[
                   {
-                    link: "https://github.com/preetsuthar17",
+                    link: "https://github.com/RiteshKumaran",
                     target: "_blank",
                     Icon: <Github size={22} />,
                   },
                   {
-                    link: "https://x.com/preetsuthar17",
+                    link: "https://www.linkedin.com/in/riteshkumaran",
+                    target: "_blank",
+                    Icon: <Linkedin size={22} />,
+                  },
+                  {
+                    link: "https://www.instagram.com/_ritzzzz._/",
+                    target: "_blank",
+                    Icon: <Instagram size={22} />,
+                  },
+                  {
+                    link: "https://x.com/i_riteshkumaran",
                     target: "_blank",
                     Icon: <Twitter size={22} />,
-                  },
-                  {
-                    link: "https://www.youtube.com/@preetsuthar17",
-                    target: "_blank",
-                    Icon: <Youtube size={22} />,
-                  },
-                  {
-                    link: "https://github.com/preetsuthar17/hextaui",
-                    target: "_blank",
-                    Icon: <Flower size={22} />,
                   },
                 ]}
               />

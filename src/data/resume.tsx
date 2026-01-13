@@ -8,7 +8,7 @@ export const DATA = {
   location: "Chennai, India",
   locationLink: "https://www.google.com/maps/place/chennai",
   description:
-    "Tech Lead @DSC SRMIST | Frontend Developer | AI & Product Enthusiast. I love building, learning, and helping others grow.",
+    "Tech Lead @DSC SRMIST | Frontend Developer | AI Enthusiast. I love building, learning, and helping others grow.",
   summary:
     "Leading a community of tech enthusiasts as the Technical Lead of the Developer Student Club (DSC). I am a 3rd-year B.Tech CSE student at SRMIST Ramapuram, driven by a deep curiosity for innovation. I focus on empowering my peers with practical skills in AI and web technologies through hands-on workshops and collaborative projects. Beyond my technical roles, I am passionate about exploring new ideas and experiences, always seeking opportunities to grow, collaborate, and create impactful solutions, both in technology and in life.",
   avatarUrl: "/profile-pic.png",
@@ -32,37 +32,24 @@ export const DATA = {
     social: {
       GitHub: {
         name: "GitHub",
-        url: "https://dub.sh/dillion-github",
+        url: "https://github.com/RiteshKumaran",
         icon: Icons.github,
 
         navbar: true,
       },
       LinkedIn: {
         name: "LinkedIn",
-        url: "https://dub.sh/dillion-linkedin",
+        url: "hhttps://www.linkedin.com/in/riteshkumaran",
         icon: Icons.linkedin,
 
         navbar: true,
       },
       X: {
         name: "X",
-        url: "https://dub.sh/dillion-twitter",
+        url: "https://x.com/i_riteshkumaran",
         icon: Icons.x,
 
         navbar: true,
-      },
-      Youtube: {
-        name: "Youtube",
-        url: "https://dub.sh/dillion-youtube",
-        icon: Icons.youtube,
-        navbar: true,
-      },
-      email: {
-        name: "Send Email",
-        url: "#",
-        icon: Icons.email,
-
-        navbar: false,
       },
     },
   },
@@ -78,7 +65,7 @@ export const DATA = {
       start: "June 2024",
       end: "Present",
       description:
-        "Working on the development of the new School Innovation Council Website. Collaborating with the design team to create a visually appealing and user-friendly interface. Implementing new features and functionalities to enhance the overall user experience.",
+        "Architected and deployed the club’s new website with optimized performance and scroll-based zoom animations. Mentored the technical team in building 3 key internal tools, including an accountability partner system and a certificate generator. Conducted a 4-week workshop on Building Your Modern Portfolio to 180+ students, enhancing their frontend skills. Headed weekly DSA sessions, strengthening peers’ problem-solving and competitive programming abilities.",
     },
     {
       company: "Ministry of Education",
@@ -86,11 +73,11 @@ export const DATA = {
       badges: [],
       location: "Chennai, India",
       title: "Software Developer Intern",
-      logoUrl: "/sic-logo.png",
+      logoUrl: "/sic-logo.jpg",
       start: "June 2024",
       end: "October 2024",
       description:
-        "Working on the development of the new School Innovation Council Website. Collaborating with the design team to create a visually appealing and user-friendly interface. Implementing new features and functionalities to enhance the overall user experience.",
+        "Engineered core features for the School Innovation Council website, resulting in a 15% increase in user adoption. Collaborated with UI/UX designers to craft a modern, responsive interface that elevated accessibility and engagement. Implemented and deployed an intelligent alert system in the school dashboard, significantly enhancing real-time communication and user experience.",
     },
     {
       company: "Google Developer Students Club",
@@ -137,511 +124,472 @@ export const DATA = {
   ],
   projects: [
     {
-      title: "Chat Collect",
-      href: "https://chatcollect.com",
-      dates: "Jan 2024 - Feb 2024",
+      title: "DSC Website",
+      href: "#",
+      dates: "2025",
       active: true,
       description:
-        "With the release of the [OpenAI GPT Store](https://openai.com/blog/introducing-the-gpt-store), I decided to build a SaaS which allows users to collect email addresses from their GPT users. This is a great way to build an audience and monetize your GPT API usage.",
+        "Engineered a web application enabling users to draw or write math/physics problems for instant AI recognition and solutions, optimized for tablets and stylus-based input, improving accessibility. Incorporated a Math Chatbot for interactive problem-solving and introduced a note-taking feature to support learning and practice within the app.",
       technologies: [
+        "React",
         "Next.js",
         "Typescript",
-        "PostgreSQL",
-        "Prisma",
         "TailwindCSS",
-        "Stripe",
-        "Shadcn UI",
-        "Magic UI",
+        "Three.js",
+        "Framer Motion",
       ],
       links: [
         {
           type: "Website",
-          href: "https://chatcollect.com",
-          icon: <Icons.globe className="size-3" />,
-        },
-      ],
-      image: "",
-      video:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/chat-collect.mp4",
-    },
-    {
-      title: "Magic UI",
-      href: "https://magicui.design",
-      dates: "June 2023 - Present",
-      active: true,
-      description:
-        "Designed, developed and sold animated UI components for developers.",
-      technologies: [
-        "Next.js",
-        "Typescript",
-        "PostgreSQL",
-        "Prisma",
-        "TailwindCSS",
-        "Stripe",
-        "Shadcn UI",
-        "Magic UI",
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://magicui.design",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/magicuidesign/magicui",
+          href: "https://developerstudents.club",
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "",
-      video: "https://cdn.magicui.design/bento-grid.mp4",
+      image: "/projects/dsc-website.png",
+      video: "",
     },
     {
-      title: "llm.report",
-      href: "https://llm.report",
-      dates: "April 2023 - September 2023",
+      title: "SmartMate",
+      href: "#",
+      dates: "2024",
       active: true,
       description:
-        "Developed an open-source logging and analytics platform for OpenAI: Log your ChatGPT API requests, analyze costs, and improve your prompts.",
+        "Engineered a web application enabling users to draw or write math/physics problems for instant AI recognition and solutions, optimized for tablets and stylus-based input, improving accessibility. Incorporated a Math Chatbot for interactive problem-solving and introduced a note-taking feature to support learning and practice within the app.",
       technologies: [
+        "React",
         "Next.js",
         "Typescript",
-        "PostgreSQL",
-        "Prisma",
         "TailwindCSS",
-        "Shadcn UI",
-        "Magic UI",
-        "Stripe",
-        "Cloudflare Workers",
+        "AI/ML",
+        "Canvas API",
       ],
       links: [
         {
-          type: "Website",
-          href: "https://llm.report",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/dillionverma/llm.report",
+          type: "Github",
+          href: "https://github.com/RiteshKumaran/SmartMate",
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "",
-      video: "https://cdn.llm.report/openai-demo.mp4",
+      image: "/projects/smartmate.png",
+      video: "",
     },
     {
-      title: "Automatic Chat",
-      href: "https://automatic.chat",
-      dates: "April 2023 - March 2024",
+      title: "ChatSync",
+      href: "#",
+      dates: "2024",
       active: true,
       description:
-        "Developed an AI Customer Support Chatbot which automatically responds to customer support tickets using the latest GPT models.",
+        "Built a real-time chat platform with Supabase, achieving message delivery under 150ms. Integrated an AI-powered assistant capable of answering user queries directly in chat. Implemented features for group chats, file sharing, and typing indicators to enhance collaboration, and integrated video calling for face-to-face interactions.",
       technologies: [
+        "React",
         "Next.js",
+        "Supabase",
+        "WebRTC",
         "Typescript",
-        "PostgreSQL",
-        "Prisma",
         "TailwindCSS",
-        "Shadcn UI",
-        "Magic UI",
-        "Stripe",
-        "Cloudflare Workers",
+        "AI",
       ],
       links: [
         {
-          type: "Website",
-          href: "https://automatic.chat",
-          icon: <Icons.globe className="size-3" />,
+          type: "Github",
+          href: "https://github.com/RiteshKumaran/Chatsync",
+          icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "",
-      video:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/automatic-chat.mp4",
+      image: "/projects/chatsync.png",
+      video: "",
+    },
+    {
+      title: "SheEvolves",
+      href: "#",
+      dates: "2025",
+      active: true,
+      description:
+        "Developed an AI-powered health platform with predictive insights for breast cancer, cervical cancer, and PCOS. Built a smart menstrual tracking system with cycle predictions, symptom logging, and health reminders. Integrated an emotional AI chatbot and community connect feature for mental health support and engagement.",
+      technologies: [
+        "Next.js",
+        "Python",
+        "TensorFlow",
+        "AI/ML",
+        "Node.js",
+        "React",
+        "PostgreSQL",
+      ],
+      links: [
+        {
+          type: "Github",
+          href: "https://github.com/RiteshKumaran/SheEvolves",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "/projects/sheevolves.png",
+      video: "",
+    },
+    {
+      title: "Brain Tumor Detection",
+      href: "#",
+      dates: "2025",
+      active: true,
+      description:
+        "Built an AI-powered brain tumor detection system that classifies MRI scans into four categories (glioma, meningioma, pituitary, no tumor) with 95% accuracy using transfer learning with VGG16. Implemented medical-specific data augmentation, custom batch generators, and comprehensive evaluation metrics (confusion matrix, ROC curves).",
+      technologies: [
+        "Python",
+        "VGG16",
+        "TensorFlow",
+        "Flask",
+        "OpenCV",
+        "NumPy",
+        "Keras",
+      ],
+      links: [
+        {
+          type: "Github",
+          href: "https://github.com/RiteshKumaran/brain-tumor-detection",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "/projects/tumor-detection.png",
+      video: "",
     },
   ],
-  hackathons: [
+
+  events: [
     {
-      title: "Hack Western 5",
-      dates: "November 23rd - 25th, 2018",
-      location: "London, Ontario",
+      tag: "Conference",
+      date: {
+        month: "Nov",
+        day: 8,
+      },
+      title: "DevFest'25 Chennai",
       description:
-        "Developed a mobile application which delivered bedtime stories to children using augmented reality.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/hack-western.png",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2019/mlh-trust-badge-2019-white.svg",
-      links: [],
+        "DevFest is a community-led, developer event hosted by GDG Chennai.",
+      imageUrl: "/events/devfest25.JPG",
+      imageAlt: "DevFest'25 Chennai",
+      location: {
+        city: "Chennai",
+        country: "India",
+      },
     },
     {
-      title: "Hack The North",
-      dates: "September 14th - 16th, 2018",
-      location: "Waterloo, Ontario",
+      tag: "Event",
+      date: {
+        month: "Nov",
+        day: 2,
+      },
+      title: "Build your own agentic AI",
       description:
-        "Developed a mobile application which delivers university campus wide events in real time to all students.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/hack-the-north.png",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2019/mlh-trust-badge-2019-white.svg",
-      links: [],
+        "Attended a workshop at Ford office on building agentic AI systems, focusing on practical applications and hands-on experience with AI tools and frameworks.",
+      imageUrl: "/events/agentic-ai.jpg",
+      imageAlt: "Build your own agentic AI",
+      location: {
+        city: "Chennai",
+        country: "India",
+      },
     },
     {
-      title: "FirstNet Public Safety Hackathon",
-      dates: "March 23rd - 24th, 2018",
-      location: "San Francisco, California",
+      tag: "Event",
+      date: {
+        month: "Oct",
+        day: 22,
+      },
+      title: "D3 community event 2",
       description:
-        "Developed a mobile application which communcicates a victims medical data from inside an ambulance to doctors at hospital.",
-      icon: "public",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/firstnet.png",
-      links: [],
+        "Attended the second D3 community event organized by the D3 Chennai community, featuring talks related to Full-stack development and AI.",
+      imageUrl: "/events/d3-2.JPG",
+      imageAlt: "D3 community event 2",
+      location: {
+        city: "Chennai",
+        country: "India",
+      },
     },
     {
-      title: "DeveloperWeek Hackathon",
-      dates: "February 3rd - 4th, 2018",
-      location: "San Francisco, California",
+      tag: "Event",
+      date: {
+        month: "Sep",
+        day: 27,
+      },
+      title: "Techno Rally",
       description:
-        "Developed a web application which aggregates social media data regarding cryptocurrencies and predicts future prices.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/developer-week.jpg",
-      links: [
-        {
-          title: "Github",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/cryptotrends/cryptotrends",
-        },
-      ],
+        "Organized Techno Rally, a tech event at SRMIST Ramapuram, consisting of 3 rounds with over 100 participants, focusing on problem-solving and technical skills.",
+      imageUrl: "/events/technorally.jpg",
+      imageAlt: "Techno Rally",
+      location: {
+        city: "Chennai",
+        country: "India",
+      },
     },
     {
-      title: "HackDavis",
-      dates: "January 20th - 21st, 2018",
-      location: "Davis, California",
+      tag: "Event",
+      date: {
+        month: "Sep",
+        day: 20,
+      },
+      title: "Tech Nexus Event",
       description:
-        "Developed a mobile application which allocates a daily carbon emission allowance to users to move towards a sustainable environment.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/hack-davis.png",
-      win: "Best Data Hack",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2018/white.svg",
-      links: [
-        {
-          title: "Devpost",
-          icon: <Icons.globe className="h-4 w-4" />,
-          href: "https://devpost.com/software/my6footprint",
-        },
-        {
-          title: "ML",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/Wallet6/my6footprint-machine-learning",
-        },
-        {
-          title: "iOS",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/Wallet6/CarbonWallet",
-        },
-        {
-          title: "Server",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/Wallet6/wallet6-server",
-        },
-      ],
+        "Attended an AI event organized by Tech Nexus, featuring talks and networking opportunities focused on Artificial Intelligence advancements.",
+      imageUrl: "/events/technexus.png",
+      imageAlt: "Tech Nexus",
+      location: {
+        city: "Chennai",
+        country: "India",
+      },
     },
     {
-      title: "ETH Waterloo",
-      dates: "October 13th - 15th, 2017",
-      location: "Waterloo, Ontario",
+      tag: "Event",
+      date: {
+        month: "Sep",
+        day: 17,
+      },
+      title: "D3 community event 1",
       description:
-        "Developed a blockchain application for doctors and pharmacists to perform trustless transactions and prevent overdosage in patients.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/eth-waterloo.png",
-      links: [
-        {
-          title: "Organization",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/ethdocnet",
-        },
-      ],
+        "Attended the D3 community event organized by the D3 Chennai community, featuring talks related to Full-stack development and AI.",
+      imageUrl: "/events/d3.jpeg",
+      imageAlt: "D3 community event",
+      location: {
+        city: "Chennai",
+        country: "India",
+      },
     },
     {
-      title: "Hack The North",
-      dates: "September 15th - 17th, 2017",
-      location: "Waterloo, Ontario",
+      tag: "Event",
+      date: {
+        month: "Aug",
+        day: 5,
+      },
+      title: "Chennai React event 2",
       description:
-        "Developed a virtual reality application allowing users to see themselves in third person.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/hack-the-north.png",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2017/white.svg",
-      links: [
-        {
-          title: "Streamer Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/justinmichaud/htn2017",
-        },
-        {
-          title: "Client Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/dillionverma/RTSPClient",
-        },
-      ],
+        "Volunteered at tech meetup organized by the Chennai React community, featuring talks and networking opportunities for React developers.",
+      imageUrl: "/events/chennai-react-2.jpeg",
+      imageAlt: "Chennai React event",
+      location: {
+        city: "Chennai",
+        country: "India",
+      },
     },
     {
-      title: "Hack The 6ix",
-      dates: "August 26th - 27th, 2017",
-      location: "Toronto, Ontario",
+      tag: "Conference",
+      date: {
+        month: "July",
+        day: 20,
+      },
+      title: "React Nexus 2025",
       description:
-        "Developed an open platform for people shipping items to same place to combine shipping costs and save money.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/hack-the-6ix.jpg",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2017/white.svg",
-      links: [
-        {
-          title: "Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/ShareShip/ShareShip",
-        },
-        {
-          title: "Site",
-          icon: <Icons.globe className="h-4 w-4" />,
-          href: "https://share-ship.herokuapp.com/",
-        },
-      ],
+        "Attended React Nexus 2025, a 2 day premier conference for React developers, featuring industry leaders discussing the latest trends and advancements in React and React Native development.",
+      imageUrl: "/events/nexus-25.jpg",
+      imageAlt: "React Nexus 2025",
+      location: {
+        city: "Banglore",
+        country: "India",
+      },
     },
     {
-      title: "Stupid Hack Toronto",
-      dates: "July 23rd, 2017",
-      location: "Toronto, Ontario",
+      tag: "Event",
+      date: {
+        month: "May",
+        day: 18,
+      },
+      title: "Chennai React event 1",
       description:
-        "Developed a chrome extension which tracks which facebook profiles you have visited and immediately texts your girlfriend if you visited another girls page.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/stupid-hackathon.png",
-      links: [
-        {
-          title: "Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/nsagirlfriend/nsagirlfriend",
-        },
-      ],
+        "Attended the first Chennai React event, a tech meetup organized by the Chennai React community, featuring talks and networking opportunities for React developers.",
+      imageUrl: "/events/chennai-react-1.jpg",
+      imageAlt: "Chennai React event",
+      location: {
+        city: "Chennai",
+        country: "India",
+      },
     },
     {
-      title: "Global AI Hackathon - Toronto",
-      dates: "June 23rd - 25th, 2017",
-      location: "Toronto, Ontario",
+      tag: "Event",
+      date: {
+        month: "Mar",
+        day: 1,
+      },
+      title: "DevSummit'25",
       description:
-        "Developed a python library which can be imported to any python game and change difficulty of the game based on real time emotion of player. Uses OpenCV and webcam for facial recognition, and a custom Machine Learning Model trained on a [Kaggle Emotion Dataset](https://www.kaggle.com/c/challenges-in-representation-learning-facial-expression-recognition-challenge/leaderboard) using [Tensorflow](https://www.tensorflow.org/Tensorflow) and [Keras](https://keras.io/). This project recieved 1st place prize at the Global AI Hackathon - Toronto and was also invited to demo at [NextAI Canada](https://www.nextcanada.com/next-ai).",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/global-ai-hackathon.jpg",
-      win: "1st Place Winner",
-      links: [
-        {
-          title: "Article",
-          icon: <Icons.globe className="h-4 w-4" />,
-          href: "https://syncedreview.com/2017/06/26/global-ai-hackathon-in-toronto/",
-        },
-        {
-          title: "Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/TinySamosas/",
-        },
-      ],
+        "Organized DevSummit'25, a national-level panel discussion for the students.",
+      imageUrl: "/events/devsummit.jpg",
+      imageAlt: "DevSummit'25",
+      location: {
+        city: "Chennai",
+        country: "India",
+      },
     },
+
     {
-      title: "McGill AI for Social Innovation Hackathon",
-      dates: "June 17th - 18th, 2017",
-      location: "Montreal, Quebec",
+      tag: "Conference",
+      date: {
+        month: "Oct",
+        day: 5,
+      },
+      title: "DevFest'24 Chennai",
       description:
-        "Developed realtime facial microexpression analyzer using AI",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/ai-for-social-good.jpg",
-      links: [],
+        "DevFest is a community-led, developer event hosted by GDG Chennai.",
+      imageUrl: "/events/devfest.jpg",
+      imageAlt: "DevFest'24 Chennai",
+      location: {
+        city: "Chennai",
+        country: "India",
+      },
     },
     {
-      title: "Open Source Circular Economy Days Hackathon",
-      dates: "June 10th, 2017",
-      location: "Toronto, Ontario",
+      tag: "Event",
+      date: {
+        month: "Sep",
+        day: 30,
+      },
+      title: "Townhall",
       description:
-        "Developed a custom admin interface for food waste startup <a href='http://genecis.co/'>Genecis</a> to manage their data and provide analytics.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/open-source-circular-economy-days.jpg",
-      win: "1st Place Winner",
-      links: [
-        {
-          title: "Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/dillionverma/genecis",
-        },
-      ],
+        "Represented the Developer Student Clubs at the Townhall event, discussing the club's initiatives and future plans with the university administration.",
+      imageUrl: "/events/townhall.jpg",
+      imageAlt: "Townhall",
+      location: {
+        city: "Chennai",
+        country: "India",
+      },
     },
     {
-      title: "Make School's Student App Competition 2017",
-      dates: "May 19th - 21st, 2017",
-      location: "International",
-      description: "Improved PocketDoc and submitted to online competition",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/make-school-hackathon.png",
-      win: "Top 10 Finalist | Honourable Mention",
-      links: [
-        {
-          title: "Medium Article",
-          icon: <Icons.globe className="h-4 w-4" />,
-          href: "https://medium.com/make-school/the-winners-of-make-schools-student-app-competition-2017-a6b0e72f190a",
-        },
-        {
-          title: "Devpost",
-          icon: <Icons.globe className="h-4 w-4" />,
-          href: "https://devpost.com/software/pocketdoc-react-native",
-        },
-        {
-          title: "YouTube",
-          icon: <Icons.youtube className="h-4 w-4" />,
-          href: "https://www.youtube.com/watch?v=XwFdn5Rmx68",
-        },
-        {
-          title: "Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/dillionverma/pocketdoc-react-native",
-        },
-      ],
-    },
-    {
-      title: "HackMining",
-      dates: "May 12th - 14th, 2017",
-      location: "Toronto, Ontario",
-      description: "Developed neural network to optimize a mining process",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/hack-mining.png",
-      links: [],
-    },
-    {
-      title: "Waterloo Equithon",
-      dates: "May 5th - 7th, 2017",
-      location: "Waterloo, Ontario",
+      tag: "Hackathon",
+      date: {
+        month: "Sep",
+        day: 25,
+      },
+      title: "Smart India Hackathon",
       description:
-        "Developed Pocketdoc, an app in which you take a picture of a physical wound, and the app returns common solutions or cures to the injuries or diseases.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/waterloo-equithon.png",
-      links: [
-        {
-          title: "Devpost",
-          icon: <Icons.globe className="h-4 w-4" />,
-          href: "https://devpost.com/software/pocketdoc-react-native",
-        },
-        {
-          title: "YouTube",
-          icon: <Icons.youtube className="h-4 w-4" />,
-          href: "https://www.youtube.com/watch?v=XwFdn5Rmx68",
-        },
-        {
-          title: "Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/dillionverma/pocketdoc-react-native",
-        },
-      ],
+        "Participated in the Internal Smart India Hackathon and got shortlisted among 120+ teams.",
+      imageUrl: "/events/sih.webp",
+      imageAlt: "Smart India Hackathon",
+      location: {
+        city: "Chennai",
+        country: "India",
+      },
     },
     {
-      title: "SpaceApps Waterloo",
-      dates: "April 28th - 30th, 2017",
-      location: "Waterloo, Ontario",
+      tag: "Ideathon",
+      date: {
+        month: "June",
+        day: 15,
+      },
+      title: "Idea forge",
       description:
-        "Developed Earthwatch, a web application which allows users in a plane to virtually see important points of interest about the world below them. They can even choose to fly away from their route and then fly back if they choose. Special thanks to CesiumJS for providing open source world and plane models.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/space-apps.png",
-      links: [
-        {
-          title: "Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/dillionverma/earthwatch",
-        },
-      ],
+        "Organized an inter-college ideathon to encourage innovative solutions among students.",
+      imageUrl: "/events/ideaforge.svg",
+      imageAlt: "Idea forge",
+      location: {
+        city: "Chennai",
+        country: "India",
+      },
     },
     {
-      title: "MHacks 9",
-      dates: "March 24th - 26th, 2017",
-      location: "Ann Arbor, Michigan",
+      tag: "Workshop",
+      date: {
+        month: "Sep",
+        day: 12,
+      },
+      title: "Stealth Craft",
       description:
-        "Developed Super Graphic Air Traffic, a VR website made to introduce people to the world of air traffic controlling. This project was built completely using THREE.js as well as a node backend server.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/mhacks-9.png",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2017/white.svg",
-      links: [
-        {
-          title: "Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/dillionverma/threejs-planes",
-        },
-      ],
+        "Hosted a cybersecurity workshop for students interested in cybersecurity.",
+      imageUrl: "/events/stealthcraft.svg",
+      imageAlt: "Stealth Craft",
+      location: {
+        city: "Chennai",
+        country: "India",
+      },
     },
     {
-      title: "StartHacks I",
-      dates: "March 4th - 5th, 2017",
-      location: "Waterloo, Ontario",
+      tag: "Hackathon",
+      date: {
+        month: "Aug",
+        day: 5,
+      },
+      title: "Hack The Horizon",
       description:
-        "Developed at StartHacks 2017, Recipic is a mobile app which allows you to take pictures of ingredients around your house, and it will recognize those ingredients using ClarifAI image recognition API and return possible recipes to make. Recipic recieved 1st place at the hackathon for best pitch and hack.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/starthacks.png",
-      win: "1st Place Winner",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2017/white.svg",
-      links: [
-        {
-          title: "Source (Mobile)",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/mattBlackDesign/recipic-ionic",
-        },
-        {
-          title: "Source (Server)",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/mattBlackDesign/recipic-rails",
-        },
-      ],
+        "24-hour hackathon at VIT Chennai. Got an invite from the panel judge to discuss the project further.",
+      imageUrl: "/events/hth.jpeg",
+      imageAlt: "Hack The Horizon",
+      location: {
+        city: "Chennai",
+        country: "India",
+      },
     },
     {
-      title: "QHacks II",
-      dates: "February 3rd - 5th, 2017",
-      location: "Kingston, Ontario",
+      tag: "Competition",
+      date: {
+        month: "Mar",
+        day: 8,
+      },
+      title: "Interface-off",
       description:
-        "Developed a mobile game which enables city-wide manhunt with random lobbies",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/qhacks.png",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2017/white.svg",
-      links: [
-        {
-          title: "Source (Mobile)",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/dillionverma/human-huntr-react-native",
-        },
-        {
-          title: "Source (API)",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/mattBlackDesign/human-huntr-rails",
-        },
-      ],
+        "Participated in a UI/UX design competition at SNU Chennai. Given an on-spot topic to design.",
+      imageUrl: "/events/interface-off.png",
+      imageAlt: "Interface-off",
+      location: {
+        city: "Chennai",
+        country: "India",
+      },
     },
     {
-      title: "Terrible Hacks V",
-      dates: "November 26th, 2016",
-      location: "Waterloo, Ontario",
+      tag: "Conference",
+      date: {
+        month: "Mar",
+        day: 2,
+      },
+      title: "GDSC Summit Up",
       description:
-        "Developed a mock of Windows 11 with interesting notifications and functionality",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/terrible-hacks-v.png",
-      links: [
-        {
-          title: "Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/justinmichaud/TerribleHacks2016-Windows11",
-        },
-      ],
+        "Hosted a panel discussion on Navigating the Startup Journey as a key part of the GDSC Chennai Summit Up.",
+      imageUrl: "/events/summit.jpg",
+      imageAlt: "GDSC Summit Up",
+      location: {
+        city: "Chennai",
+        country: "India",
+      },
     },
     {
-      title: "Portal Hackathon",
-      dates: "October 29, 2016",
-      location: "Kingston, Ontario",
+      tag: "Conference",
+      date: {
+        month: "Jul",
+        day: 7,
+      },
+      title: "React Nexus'23",
       description:
-        "Developed an internal widget for uploading assignments using Waterloo's portal app",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/portal-hackathon.png",
-      links: [
-        {
-          title: "Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/UWPortalSDK/crowmark",
-        },
-      ],
+        "Attended React Nexus, a 2-day conference packed with talks and panel discussions by industry leaders on React and React Native development.",
+      imageUrl: "/events/react-nexus.png",
+      imageAlt: "React Nexus'23",
+      location: {
+        city: "Bangalore",
+        country: "India",
+      },
+    },
+    {
+      tag: "Conference",
+      date: {
+        month: "Jun",
+        day: 2,
+      },
+      title: "JSConf India",
+      description:
+        "Attended JS Conference, focused on JavaScript and its ecosystem, part of a global event series.",
+      imageUrl: "/events/jsconf.png",
+      imageAlt: "JSConf India",
+      location: {
+        city: "Bangalore",
+        country: "India",
+      },
+    },
+    {
+      tag: "Event",
+      date: {
+        month: "Apr",
+        day: 8,
+      },
+      title: "GDSC Wow",
+      description:
+        "Attendee at GDSC Wow, an annual event celebrating and showcasing student-led tech communities.",
+      imageUrl: "/events/gdsc-wow.png",
+      imageAlt: "GDSC Wow",
+      location: {
+        city: "Chennai",
+        country: "India",
+      },
     },
   ],
 } as const;

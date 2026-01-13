@@ -18,7 +18,8 @@ import Link from "next/link";
 import { AnimatedThemeToggler } from "./animated-theme-toggler";
 import { Separator } from "./separator";
 
-const cn = (...args: any[]) => twMerge(clsx(args));
+const cn = (...args: (string | undefined | null | false)[]) =>
+  twMerge(clsx(args));
 
 export interface AnimatedDockProps {
   className?: string;
@@ -65,22 +66,24 @@ export const AnimatedDock = ({ className, items }: AnimatedDockProps) => {
     lastMouseX.current = Infinity;
   };
 
-  // Maintain hover state during theme transitions
-  const handleGlobalMouseMove = (e: MouseEvent) => {
-    if (!isDesktop || !dockRef.current) return;
+  const handleGlobalMouseMove = React.useCallback(
+    (e: MouseEvent) => {
+      if (!isDesktop || !dockRef.current) return;
 
-    const dockRect = dockRef.current.getBoundingClientRect();
-    const isOverDock =
-      e.clientX >= dockRect.left &&
-      e.clientX <= dockRect.right &&
-      e.clientY >= dockRect.top &&
-      e.clientY <= dockRect.bottom;
+      const dockRect = dockRef.current.getBoundingClientRect();
+      const isOverDock =
+        e.clientX >= dockRect.left &&
+        e.clientX <= dockRect.right &&
+        e.clientY >= dockRect.top &&
+        e.clientY <= dockRect.bottom;
 
-    if (isOverDock) {
-      mouseX.set(e.pageX);
-      lastMouseX.current = e.pageX;
-    }
-  };
+      if (isOverDock) {
+        mouseX.set(e.pageX);
+        lastMouseX.current = e.pageX;
+      }
+    },
+    [isDesktop, mouseX]
+  );
 
   React.useEffect(() => {
     if (isDesktop) {
@@ -88,7 +91,7 @@ export const AnimatedDock = ({ className, items }: AnimatedDockProps) => {
       return () =>
         document.removeEventListener("mousemove", handleGlobalMouseMove);
     }
-  }, [isDesktop]);
+  }, [isDesktop, handleGlobalMouseMove]);
 
   return (
     <motion.div
@@ -106,7 +109,7 @@ export const AnimatedDock = ({ className, items }: AnimatedDockProps) => {
         delay: isLoading ? 0 : 0.3,
       }}
       className={cn(
-        "fixed bottom-4 z-[10001] left-1/2 transform -translate-x-1/2  flex h-16 items-end gap-4 rounded-2xl bg-secondary border border-primary/10 shadow-md px-4 pb-3",
+        "fixed cursor-custom bottom-4 z-[10001] left-1/2 transform -translate-x-1/2 justify-center flex h-[75px] lg:h-16 items-end gap-4 rounded-2xl bg-secondary border border-primary/10 shadow-md px-4 pb-3",
         className
       )}
       style={{
@@ -118,7 +121,7 @@ export const AnimatedDock = ({ className, items }: AnimatedDockProps) => {
           <Link
             href={item.link}
             target={item.target}
-            className="grow flex items-center justify-center w-full h-full text-primary-foreground"
+            className="grow flex items-center justify-center w-full h-full text-primary-foreground cursor-custom"
           >
             {item.Icon}
           </Link>

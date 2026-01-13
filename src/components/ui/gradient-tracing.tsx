@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useTheme } from "next-themes";
 import React from "react";
 
 interface GradientTracingProps {
@@ -23,17 +22,7 @@ export const GradientTracing: React.FC<GradientTracingProps> = ({
   strokeWidth = 2,
   path = `M0,${height / 2} L${width},${height / 2}`,
 }) => {
-  const { theme, resolvedTheme } = useTheme();
   const gradientId = `pulse-${Math.random().toString(36).substr(2, 9)}`;
-
-  // Determine base color based on theme
-  const effectiveBaseColor =
-    baseColor ||
-    (resolvedTheme === "dark"
-      ? "black"
-      : resolvedTheme === "light"
-      ? "white"
-      : "black");
 
   return (
     <div className="relative" style={{ width, height }}>
@@ -45,7 +34,8 @@ export const GradientTracing: React.FC<GradientTracingProps> = ({
       >
         <path
           d={path}
-          stroke={effectiveBaseColor}
+          stroke={baseColor}
+          className={!baseColor ? "stroke-white dark:stroke-black" : undefined}
           strokeOpacity="0.2"
           strokeWidth={strokeWidth}
         />
