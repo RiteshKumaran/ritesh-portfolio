@@ -68,12 +68,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      
+      <head>
+        <link rel="preload" as="image" href="/hero/profile-pic.png" />
+        <link rel="preload" as="image" href="/hero/scope.svg" />
+        <link rel="preload" as="image" href="/hero/machine.svg" />
+        <link rel="preload" as="image" href="/hero/racquet.svg" />
+        <link rel="preload" as="image" href="/hero/perfume.svg" />
+      </head>
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased  mx-auto pb-12 sm:pb-24 px-6",
           fontSans.variable,
-          fontCaveat.variable
+          fontCaveat.variable,
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="light">
